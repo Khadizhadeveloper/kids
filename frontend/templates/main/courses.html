@@ -1,0 +1,28 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Наши курсы</h1>
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card course-card h-100">
+                {% if course.image %}
+                <img src="{{ course.image.url }}" class="card-img-top" alt="{{ course.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ course.title }}</h5>
+                    <p class="card-text">{{ course.description }}</p>
+                    <p><strong>Уровень:</strong> {{ course.get_level_display }}</p>
+                    <p><strong>Длительность:</strong> {{ course.duration }}</p>
+                    <p class="text-primary fw-bold h4">{{ course.price }} сом</p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'contact' %}" class="btn btn-primary w-100">Записаться</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

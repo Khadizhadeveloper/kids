@@ -1,0 +1,64 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 mb-4">Okurmen Kids</h1>
+        <p class="lead mb-4">IT школа будущего для ваших детей</p>
+        <a href="{% url 'contact' %}" class="btn btn-light btn-lg">Записаться на курс</a>
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Наши курсы</h2>
+        <div class="row">
+            {% for course in courses|slice:":3" %}
+            <div class="col-md-4 mb-4">
+                <div class="card course-card h-100">
+                    {% if course.image %}
+                    <img src="{{ course.image.url }}" class="card-img-top" alt="{{ course.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ course.title }}</h5>
+                        <p class="card-text">{{ course.description|truncatewords:20 }}</p>
+                        <p class="text-primary fw-bold">{{ course.price }} сом</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{% url 'courses' %}" class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'courses' %}" class="btn btn-outline-primary">Все курсы</a>
+        </div>
+    </div>
+</section>
+
+<!-- Teachers Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Наши преподаватели</h2>
+        <div class="row">
+            {% for teacher in teachers|slice:":3" %}
+            <div class="col-md-4 mb-4">
+                <div class="card teacher-card text-center h-100">
+                    {% if teacher.photo %}
+                    <img src="{{ teacher.photo.url }}" class="card-img-top mx-auto mt-3" alt="{{ teacher.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ teacher.name }} {{ teacher.surname }}</h5>
+                        <p class="card-text">{{ teacher.specialty }}</p>
+                        <p class="text-muted">Опыт: {{ teacher.experience }} лет</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

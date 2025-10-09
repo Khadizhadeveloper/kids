@@ -1,0 +1,81 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content %}
+{{ block.super }}
+
+<div class="module">
+    <h2>📊 Статистика Okurmen Kids</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+        <div class="card" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+            <div class="card-body text-center">
+                <h3>{{ stats.total_courses }}</h3>
+                <p>Всего курсов</p>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white;">
+            <div class="card-body text-center">
+                <h3>{{ stats.active_courses }}</h3>
+                <p>Активных курсов</p>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white;">
+            <div class="card-body text-center">
+                <h3>{{ stats.total_students }}</h3>
+                <p>Студентов</p>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #43e97b, #38f9d7); color: white;">
+            <div class="card-body text-center">
+                <h3>{{ stats.total_teachers }}</h3>
+                <p>Преподавателей</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🎯 Курсы по уровням</h5>
+                </div>
+                <div class="card-body">
+                    {% for item in stats.courses_by_level %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>
+                            {% if item.level == 'beginner' %}Начинающий
+                            {% elif item.level == 'intermediate' %}Средний
+                            {% elif item.level == 'advanced' %}Продвинутый
+                            {% else %}{{ item.level }}{% endif %}
+                        </span>
+                        <span class="badge bg-primary">{{ item.count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>👥 Последние студенты</h5>
+                </div>
+                <div class="card-body">
+                    {% for student in stats.recent_students %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>{{ student.name }} {{ student.surname }}</span>
+                        <small class="text-muted">{{ student.registered_at|date:"d.m.Y" }}</small>
+                    </div>
+                    {% empty %}
+                    <p class="text-muted">Нет студентов</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

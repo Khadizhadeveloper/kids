@@ -1,0 +1,104 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="text-center mb-4">Запись на курс</h1>
+
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_name" class="form-label">Имя *</label>
+                                <input type="text" class="form-control" id="id_name" name="name" required
+                                       placeholder="Введите имя">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_surname" class="form-label">Фамилия *</label>
+                                <input type="text" class="form-control" id="id_surname" name="surname" required
+                                       placeholder="Введите фамилию">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_age" class="form-label">Возраст *</label>
+                                <input type="number" class="form-control" id="id_age" name="age" required
+                                       placeholder="Возраст ученика" min="6" max="18">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_phone" class="form-label">Телефон *</label>
+                                <input type="tel" class="form-control" id="id_phone" name="phone" required
+                                       placeholder="+996702247092">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="id_email" name="email" required
+                                   placeholder="email@example.com">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_course" class="form-label">Выберите курс *</label>
+                            <select class="form-select" id="id_course" name="course" required>
+                                <option value="">-- Выберите курс --</option>
+                                {% for course in form.course.field.queryset %}
+                                    <option value="{{ course.id }}">{{ course.title }} - {{ course.price }} ₸</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Предпочтительное время занятий</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="time_weekdays" id="time_weekdays">
+                                <label class="form-check-label" for="time_weekdays">
+                                    Будние дни (после 15:00)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="time_weekend" id="time_weekend">
+                                <label class="form-check-label" for="time_weekend">
+                                    Выходные дни
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Отправить заявку
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="contact-info mt-5">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                                <h5>Телефон</h5>
+                                <p>+996702247092</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                                <h5>Email</h5>
+                                <p>info@okurmen.kg</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
