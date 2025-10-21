@@ -48,7 +48,7 @@
                             <select class="form-select" id="id_course" name="course" required>
                                 <option value="">-- Выберите курс --</option>
                                 {% for course in form.course.field.queryset %}
-                                    <option value="{{ course.id }}">{{ course.title }} - {{ course.price }} ₸</option>
+                                    <option value="{{ course.id }}">{{ course.title }} - {{ course.price }} сом</option>
                                 {% endfor %}
                             </select>
                         </div>
